@@ -1,0 +1,406 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openalchemy",
+  "version": "0.1.0",
+  "description": "OpenAlchemy's models with your own key: Kanaoka pictures, Kantoku video with sound and lip sync, Kagura songs and voices, and transcription.",
+  "author": {
+    "name": "OpenAlchemy",
+    "url": "https://openalchemy.io"
+  },
+  "homepage": "https://openalchemy.io",
+  "license": "MIT",
+  "keywords": [
+    "openfilm",
+    "service",
+    "image",
+    "video",
+    "music",
+    "tts",
+    "asr"
+  ],
+  "extensions": {
+    "dev.openfilm": {
+      "title": {
+        "en": "OpenAlchemy",
+        "zh-CN": "OpenAlchemy",
+        "ja": "OpenAlchemy",
+        "ko": "OpenAlchemy",
+        "es": "OpenAlchemy"
+      },
+      "summary": {
+        "en": "OpenAlchemy's models with your own key: Kanaoka pictures, Kantoku video with sound and lip sync, Kagura songs and voices, and transcription.",
+        "zh-CN": "用你自己的密钥调用 OpenAlchemy 的模型：Kanaoka 图片、带声音和口型同步的 Kantoku 视频、Kagura 歌曲和配音，以及语音转写。",
+        "ja": "自分のキーで OpenAlchemy のモデルを使えます：Kanaoka の画像、音声とリップシンク付きの Kantoku 動画、Kagura の楽曲と音声、文字起こし。",
+        "ko": "내 키로 OpenAlchemy의 모델을 사용합니다: Kanaoka 이미지, 사운드와 립싱크가 있는 Kantoku 비디오, Kagura 노래와 음성, 받아쓰기.",
+        "es": "Los modelos de OpenAlchemy con tu propia clave: imágenes Kanaoka, vídeo Kantoku con sonido y sincronía labial, canciones y voces Kagura, y transcripción."
+      },
+      "about": "OpenAlchemy, with the person's own key",
+      "category": "material",
+      "cost": "generation",
+      "permissions": {
+        "network": {
+          "domains": [
+            "api.openalchemy.io",
+            "*.r2.cloudflarestorage.com",
+            "grid.openalchemy.io",
+            "openalchemy.io"
+          ],
+          "why": {
+            "en": "It sends your requests to OpenAlchemy's API and downloads what it made from OpenAlchemy's storage; the other two are its key and pricing pages.",
+            "zh-CN": "它把请求发到 OpenAlchemy 的 API，并从 OpenAlchemy 的存储下载生成的文件；另外两个是密钥和价格页面。",
+            "ja": "リクエストを OpenAlchemy の API に送り、生成物を OpenAlchemy のストレージからダウンロードします。残りの 2 つはキーと料金のページです。",
+            "ko": "요청을 OpenAlchemy API로 보내고 만든 결과를 OpenAlchemy 저장소에서 내려받습니다. 나머지 둘은 키와 요금 페이지입니다.",
+            "es": "Envía tus peticiones a la API de OpenAlchemy y descarga lo creado desde su almacenamiento; los otros dos son sus páginas de claves y precios."
+          }
+        },
+        "spend": {
+          "why": {
+            "en": "Pictures, clips, songs and voice-over are made with your OpenAlchemy key and billed to that account.",
+            "zh-CN": "图片、视频、歌曲和配音用你的 OpenAlchemy 密钥生成，费用计入该账户。",
+            "ja": "画像・動画・楽曲・ナレーションはあなたの OpenAlchemy キーで生成され、そのアカウントに課金されます。",
+            "ko": "이미지, 클립, 노래, 내레이션은 내 OpenAlchemy 키로 만들어지고 그 계정에 청구됩니다.",
+            "es": "Las imágenes, clips, canciones y locuciones se hacen con tu clave de OpenAlchemy y se cobran a esa cuenta."
+          }
+        }
+      },
+      "engines": {
+        "openfilm": ">=0.5.5"
+      },
+      "on": false,
+      "service": {
+        "name": "OpenAlchemy",
+        "verbs": [
+          "image",
+          "video",
+          "music",
+          "voice",
+          "tts",
+          "asr"
+        ],
+        "models": {
+          "image": [
+            {
+              "id": "kanaoka-2.5",
+              "name": "Kanaoka 2.5",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "refs": 4,
+                "sizes": [
+                  "1k",
+                  "2k",
+                  "4k"
+                ]
+              }
+            },
+            {
+              "id": "kanaoka-2.5-pe",
+              "name": "Kanaoka 2.5 PE (the prompt rewritten first)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "refs": 4,
+                "sizes": [
+                  "1k",
+                  "2k",
+                  "4k"
+                ]
+              }
+            },
+            {
+              "id": "kanaoka-2.1",
+              "name": "Kanaoka 2.1",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "refs": 4,
+                "sizes": [
+                  "1k"
+                ]
+              }
+            },
+            {
+              "id": "kanaoka-2.1-style",
+              "name": "Kanaoka 2.1 Style (anime)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "21:9"
+                ],
+                "refs": 4,
+                "sizes": [
+                  "1k"
+                ]
+              }
+            }
+          ],
+          "video": [
+            {
+              "id": "kantoku-3-i2v",
+              "name": "Kantoku 3 (4–15 s with sound, from frames or the prompt)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4"
+                ],
+                "seconds": [
+                  4,
+                  15
+                ],
+                "refs": 0,
+                "frames": true,
+                "sizes": [
+                  "768p"
+                ]
+              }
+            },
+            {
+              "id": "kantoku-3-ref",
+              "name": "Kantoku 3 Ref (4–15 s with sound, from reference pictures)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4"
+                ],
+                "seconds": [
+                  4,
+                  15
+                ],
+                "refs": 9,
+                "voice": true,
+                "sizes": [
+                  "768p"
+                ]
+              }
+            },
+            {
+              "id": "kantoku-3-max-i2v",
+              "name": "Kantoku 3 Max (up to 60 s, from a first and last frame)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "seconds": [
+                  1,
+                  60
+                ],
+                "refs": 0,
+                "frames": true,
+                "sizes": [
+                  "720p",
+                  "480p",
+                  "768p"
+                ],
+                "defaultResolution": "720p"
+              }
+            },
+            {
+              "id": "kantoku-3-max-ref",
+              "name": "Kantoku 3 Max Ref (up to 60 s, from reference pictures, clips and recordings)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "seconds": [
+                  1,
+                  60
+                ],
+                "refs": 9,
+                "clip": 4,
+                "voice": 4,
+                "sizes": [
+                  "720p",
+                  "480p",
+                  "768p"
+                ],
+                "defaultResolution": "720p"
+              }
+            },
+            {
+              "id": "kantoku-i2v",
+              "name": "Kantoku I2V (a first frame moving, silent)",
+              "spec": {
+                "ratios": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4"
+                ],
+                "seconds": [
+                  2,
+                  10
+                ],
+                "refs": 0,
+                "frames": "first-required",
+                "sizes": [
+                  "480p",
+                  "576p",
+                  "720p"
+                ],
+                "defaultResolution": "480p"
+              }
+            },
+            {
+              "id": "kantoku-3-s2v",
+              "name": "Kantoku 3 S2V (a person in a picture speaking or singing a recording)",
+              "spec": {
+                "seconds": [
+                  4,
+                  15
+                ],
+                "refs": 1,
+                "needs": "audio",
+                "sizes": [
+                  "768p"
+                ]
+              }
+            },
+            {
+              "id": "kantoku-s2v",
+              "name": "Kantoku S2V (a person in a picture speaking or singing a recording, up to 45 s)",
+              "spec": {
+                "seconds": [
+                  2,
+                  45
+                ],
+                "refs": 1,
+                "needs": "audio",
+                "sizes": [
+                  "480p",
+                  "576p",
+                  "720p"
+                ],
+                "defaultResolution": "480p"
+              }
+            },
+            {
+              "id": "kantoku-avatar",
+              "name": "Kantoku Avatar (a still picture saying a recording)",
+              "spec": {
+                "seconds": [
+                  1,
+                  60
+                ],
+                "refs": 1,
+                "needs": "audio"
+              }
+            },
+            {
+              "id": "kantoku-lipsync",
+              "name": "Kantoku Lipsync (a clip's lips made to follow a recording)",
+              "spec": {
+                "seconds": [
+                  1,
+                  30
+                ],
+                "refs": 0,
+                "needs": "audio"
+              }
+            },
+            {
+              "id": "kantoku-animate",
+              "name": "Kantoku Animate (a picture's character doing what a clip does)",
+              "spec": {
+                "seconds": [
+                  2,
+                  30
+                ],
+                "refs": 1,
+                "needs": "clip",
+                "sizes": [
+                  "480p",
+                  "576p",
+                  "720p"
+                ],
+                "defaultResolution": "480p"
+              }
+            }
+          ],
+          "music": [
+            {
+              "id": "kagura-song",
+              "name": "Kagura Song (a whole song, sung or instrumental)"
+            }
+          ],
+          "tts": [
+            {
+              "id": "kagura-voice",
+              "name": "Kagura Voice"
+            }
+          ],
+          "asr": [
+            {
+              "id": "sensevoice",
+              "name": "SenseVoice"
+            }
+          ]
+        },
+        "key": {
+          "env": "OPENALCHEMY_API_KEY",
+          "hosts": [
+            "api.openalchemy.io"
+          ],
+          "urls": [
+            "OPENFILM_OPENALCHEMY_URL"
+          ],
+          "valid": "^oa-sk-[A-Za-z0-9_-]{12,}$",
+          "invalid": "An OpenAlchemy API key starts with oa-sk-: make one at grid.openalchemy.io/api-keys."
+        },
+        "links": {
+          "keys": "https://grid.openalchemy.io/api-keys",
+          "billing": "https://grid.openalchemy.io/billing",
+          "pricing": "https://openalchemy.io/pricing"
+        },
+        "speechFormat": "mp3",
+        "site": "openalchemy.io"
+      }
+    }
+  }
+}

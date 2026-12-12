@@ -1,0 +1,21 @@
+{
+  "name": "openfilm-openalchemy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenAlchemy as an OpenFilm service: pictures, video, songs, voice-over and transcription with your own OpenAlchemy key.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --test --test-concurrency=1 --test-timeout=600000 *.test.mjs",
+    "check": "openfilm publish ."
+  },
+  "peerDependencies": {
+    "openfilm": ">=0.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "openfilm": "^0.5.5",
+    "typescript": "^5.9.3"
+  }
+}
