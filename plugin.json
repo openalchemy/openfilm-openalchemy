@@ -402,5 +402,6 @@
         "site": "openalchemy.io"
       }
     }
-  }
+  },
+  "repository": "https://github.com/openalchemy/openfilm-openalchemy"
 }
